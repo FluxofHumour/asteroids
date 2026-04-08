@@ -1,6 +1,8 @@
 import pygame
-from constants import SCREEN_WIDTH, SCREEN_HEIGHT
+from constants import SCREEN_WIDTH, SCREEN_HEIGHT, PLAYER_RADIUS, LINE_WIDTH
 from logger import log_state
+from player import Player
+
 
 def main():
     print("Starting Asteroids with pygame version: 2.6")
@@ -12,18 +14,25 @@ def main():
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
     dt = 0
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
-    #creatre infinite game loop
+    #create infinite game loop
     while True:
         log_state()
         for event in pygame.event.get():
             #make the windows X close the game
             if event.type == pygame.QUIT:
                 return
+
+        player.update(dt)
+        
         #create a black screen
         screen.fill("black")
         dt = clock.tick(60) / 1000
-        print(dt)
+#        print(dt)
+        #draw triangle
+        player.draw(screen)
+
         pygame.display.flip()
 
 if __name__ == "__main__":
