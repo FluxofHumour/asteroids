@@ -42,11 +42,18 @@ def main():
         updatable.update(dt)
         #player.update(dt)
         
-        for obj in asteroids:
-            if obj.collides_with(player):
+        for asteroid in list(asteroids):
+            if asteroid.collides_with(player):
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+            for shot in shots:
+                if shot.collides_with(asteroid):
+                    log_event("asteroid_shot")
+                    shot.kill()
+                    asteroid.split()
+
+        
 
         #create a black screen
         screen.fill("black")
